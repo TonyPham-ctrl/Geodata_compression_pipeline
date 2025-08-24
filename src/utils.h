@@ -5,9 +5,15 @@
 #include <string>
 #include <vector>
 using namespace std;
-
-class utils{
-    utils();
-    bool parseHeader(const string &s,int &x,int &y,int &z,int &px,int &py,int &pz);
-};
+#include "block.h"
+namespace Utils {
+    // Output blocks in CSV format
+    void outputBlocks(const std::vector<Block>& blocks);
+    
+    // Calculate compression ratio
+    double getCompressionRatio(const std::vector<Block>& blocks, int totalVoxels);
+    
+    // Print statistics to stderr
+    void printStats(const std::vector<Block>& blocks, int totalVoxels);
+}
 #endif

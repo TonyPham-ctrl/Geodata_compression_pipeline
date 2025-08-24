@@ -1,5 +1,5 @@
 #include <block.h>
 
-block::block(){
+Block::Block(){
 
 }
