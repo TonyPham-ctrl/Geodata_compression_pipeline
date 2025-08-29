@@ -5,8 +5,9 @@
 #include <string>
 #include <vector>
 
-int main() {
-    // Read header
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
+
+    // Readheader
     std::string line;
     std::getline(std::cin, line);
     
