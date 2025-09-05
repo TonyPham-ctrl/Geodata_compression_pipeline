@@ -7,10 +7,10 @@ struct OctreeNode{
     int volume;
     std::string label;
     OctreeNode* children[8]; // Pointers to child octants
-
+    bool isLeaf;
     OctreeNode(int _x, int _y, int _z, int _volume, const std::string& _label); 
 
-    void subdivide(); // subdivide current Octree into 8 octants
+    void subdivide(OctreeNode* node); // subdivide current Octree into 8 octants
 
 
 
