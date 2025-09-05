@@ -1,9 +1,10 @@
-#include "compressor.h"
 
-Compressor::Compressor(){};
+#include"compressor.h"
+void Compressor::setDimensions(int x, int y, int z) {
+    X = x; Y = y; Z = z;
+}
 
-void Compressor::setDimensions(int _x, int _y, int _z){
-    X = _x;
-    Y = _y;
-    Z = _z;
+
+std::vector<Block> Compressor::compress(const std::vector<std::string>& grid) {
+    
 }

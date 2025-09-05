@@ -15,5 +15,8 @@ namespace Utils {
     
     // Print statistics to stderr
     void printStats(const std::vector<Block>& blocks, int totalVoxels);
+
+    // Print subparent block to be compressed
+    void printSubParent(const std::vector<string>& grid, int X, int Y, int Z);
 }
 #endif

@@ -19,3 +19,20 @@ void Utils::printStats(const std::vector<Block>& blocks, int totalVoxels) {
     std::cerr << "Compression ratio: " << getCompressionRatio(blocks, totalVoxels) 
               << ":1" << std::endl;
 }
+
+void Utils::printSubParent(const std::vector<string>& grid, int X, int Y, int Z){
+    for (int z = 0; z < Z; z++)
+    {
+        std::cout << "Slice z=" << z << "\n";
+        for (int y = 0; y < Y; y++)
+        {
+            for (int x = 0; x < X; x++)
+            {
+                std::cout << grid[z * X * Y + y * X + x] << " ";
+            }
+            std::cout << "\n";
+        }
+        std::cout << "\n";
+    }
+
+}

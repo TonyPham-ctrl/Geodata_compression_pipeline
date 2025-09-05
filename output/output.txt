@@ -1,3 +1,6 @@
-0,0,0,3,2,1,sea
-3,0,0,1,4,1,land
-0,2,0,3,2,1,land
+Slice z=0
+sea sea sea land 
+sea sea sea land 
+land land land land 
+land land land land 
+
