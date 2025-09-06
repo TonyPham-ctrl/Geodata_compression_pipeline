@@ -1,14 +1,34 @@
-Printing cube
-seaseasealand
-seaseasealand
-landlandlandland
-landlandlandland
-
-seasealandland
-seasealandland
-landlandseasea
-landlandseasea
-
-X dimension: 4
-Y dimension: 4
-Z dimension: 2
+ Compressing 
+Creating Octree
+0,0,0,3,2,1,sea
+1,0,0,2,2,1,sea
+2,0,0,1,2,1,sea
+3,0,0,1,4,1,land
+0,1,0,3,1,1,sea
+1,1,0,2,1,1,sea
+2,1,0,1,1,1,sea
+3,1,0,1,3,1,land
+0,2,0,4,2,1,land
+1,2,0,3,2,1,land
+2,2,0,2,2,1,land
+3,2,0,1,2,1,land
+0,3,0,4,1,1,land
+1,3,0,3,1,1,land
+2,3,0,2,1,1,land
+3,3,0,1,1,1,land
+0,0,1,2,2,1,sea
+1,0,1,1,2,1,sea
+2,0,1,2,2,1,land
+3,0,1,1,2,1,land
+0,1,1,2,1,1,sea
+1,1,1,1,1,1,sea
+2,1,1,2,1,1,land
+3,1,1,1,1,1,land
+0,2,1,2,2,1,land
+1,2,1,1,2,1,land
+2,2,1,2,2,1,sea
+3,2,1,1,2,1,sea
+0,3,1,2,1,1,land
+1,3,1,1,1,1,land
+2,3,1,2,1,1,sea
+3,3,1,1,1,1,sea

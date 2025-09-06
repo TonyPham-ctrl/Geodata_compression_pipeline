@@ -28,8 +28,6 @@ int main() {
     // Compress
     Compressor compressor;
     compressor.setDimensions(X, Y, Z);
-
-
     std::vector<Block> blocks = compressor.compress(grid);
     
     // Output results
