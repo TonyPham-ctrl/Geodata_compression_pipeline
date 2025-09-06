@@ -97,8 +97,7 @@ std::vector<Block> Compressor::compress(const std::vector<std::string> &grid)
     std::vector<Block> blocks;
     std::vector<std::vector<std::vector<bool>>> used(
         Z, std::vector<std::vector<bool>>(
-               Y, std::vector<bool>(X, false)));
-    vector<Block> temp;
+        Y, std::vector<bool>(X, false)));
 
     Octree* octree = new Octree(grid, X, Y, Z);
     for (int z = 0; z < Z; z++)
