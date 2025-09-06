@@ -1,6 +1,0 @@
-Slice z=0
-sea sea sea land 
-sea sea sea land 
-land land land land 
-land land land land 
-

@@ -9,6 +9,7 @@ using namespace std;
 
 class Compressor {
 private:
+
     int X, Y, Z;  // Grid dimensions
 
 public:
