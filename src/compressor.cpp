@@ -8,7 +8,7 @@ void Compressor::setDimensions(int x, int y, int z)
     Z = z;
 }
 
-int Compressor::expandX(Octree *octree,
+int Compressor::expandX(Octree* octree,
                         const std::vector<std::vector<std::vector<bool>>> &used,
                         int x, int y, int z,
                         const std::string &label)
@@ -23,7 +23,7 @@ int Compressor::expandX(Octree *octree,
     return dx;
 }
 
-int Compressor::expandY(Octree *octree,
+int Compressor::expandY(Octree* octree,
                         const std::vector<std::vector<std::vector<bool>>> &used,
                         int x, int y, int z, int dx,
                         const std::string &label)
@@ -48,7 +48,7 @@ int Compressor::expandY(Octree *octree,
     return dy;
 }
 
-int Compressor::expandZ(Octree *octree,
+int Compressor::expandZ(Octree* octree,
                         const std::vector<std::vector<std::vector<bool>>> &used,
                         int x, int y, int z, int dx, int dy,
                         const std::string &label)
@@ -86,7 +86,7 @@ void Compressor::markUsed(std::vector<std::vector<std::vector<bool>>>& used, int
         {
             for (int xi = x; xi < x + dx; xi++)
             {
-                used[z][y][x] = true;
+                used[zi][yi][xi] = true;
             }
         }
     }
@@ -100,7 +100,7 @@ std::vector<Block> Compressor::compress(const std::vector<std::string> &grid)
                Y, std::vector<bool>(X, false)));
     vector<Block> temp;
 
-    Octree *octree = new Octree(grid, X, Y, Z);
+    Octree* octree = new Octree(grid, X, Y, Z);
     for (int z = 0; z < Z; z++)
     {
         for (int y = 0; y < Y; y++)
