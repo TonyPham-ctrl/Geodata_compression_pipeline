@@ -11,5 +11,6 @@ std::vector<Block> Compressor::compress(const std::vector<std::string>& grid) {
     vector<Block> temp;
     Octree* octree = new Octree(grid, X, Y, Z);
     octree->printCube();
+    octree->printDimension();
     return temp;
 }

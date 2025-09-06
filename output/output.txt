@@ -1,0 +1,14 @@
+Printing cube
+seaseasealand
+seaseasealand
+landlandlandland
+landlandlandland
+
+seasealandland
+seasealandland
+landlandseasea
+landlandseasea
+
+X dimension: 4
+Y dimension: 4
+Z dimension: 2

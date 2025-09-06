@@ -42,6 +42,13 @@ struct Octree
             std::cout << std::endl;
         }
     }
+
+    void printDimension(){
+        std::cout << "X dimension: " << X <<std::endl;
+        std::cout << "Y dimension: " << Y <<std::endl;
+        std::cout << "Z dimension: " << Z <<std::endl;
+
+    }
 };
 
 #endif
