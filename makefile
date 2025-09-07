@@ -3,7 +3,7 @@ CXX = g++
 CXXFLAGS = -Wall -O2
 
 # Sources and objects
-SRC = src/main.cpp src/reader.cpp src/compressor.cpp src/utils.cpp
+SRC = src/main.cpp src/reader.cpp src/compressor.cpp src/utils.cpp src/octree.cpp
 OBJ = $(SRC:.cpp=.o)
 
 # Output binary

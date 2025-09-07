@@ -4,9 +4,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
-
-int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
-
+#include "octree.h"
+int main() {
     // Readheader
     std::string line;
     std::getline(std::cin, line);
@@ -24,7 +23,8 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
     // Read grid data
     std::vector<std::string> grid;
     reader.readGridData(grid, X, Y, Z);
-    
+
+
     // Compress
     Compressor compressor;
     compressor.setDimensions(X, Y, Z);

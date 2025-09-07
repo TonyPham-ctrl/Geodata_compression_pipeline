@@ -1,4 +1,4 @@
-4,4,1,2,2,1
+4,4,2,2,2,1
 o,sea
 w,land
 
@@ -6,3 +6,8 @@ ooow
 ooow
 wwww
 wwww
+
+ooww
+ooww
+wwoo
+wwoo
