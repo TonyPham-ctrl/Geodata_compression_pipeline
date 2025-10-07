@@ -10,7 +10,7 @@
 #include <string.h>
 #include <iostream>
 #include <chrono>
-#include "stream_processor.h"
+#include "octree_alpha/stream_processor.h"
 
 /**
  * @brief Main function to run the 3D structure compression program.

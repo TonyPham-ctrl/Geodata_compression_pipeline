@@ -1,5 +1,5 @@
 #include <iostream>
-#include "octree_compression.h"
+#include "octree_alpha/octree_compression.h"
 #include <algorithm>
 
 OctreeCompression::OctreeCompression(std::vector<std::vector<std::vector<char>>>* Slices,

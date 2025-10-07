@@ -7,7 +7,7 @@
  */
 
 #pragma once
-#include "compression.h"
+#include "octree_alpha/compression.h"
 #include <vector>
 #include <csignal>
 #include <iostream>

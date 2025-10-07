@@ -1,4 +1,4 @@
-#include "octree_node.h"
+#include "octree_alpha/octree_node.h"
 
 bool OctreeNode::isHomogeneous(std::vector<std::vector<std::vector<char>>>* mySlices, int i) {
     char first = (*mySlices)[z_starts[i]][y_starts[i]][x_starts[i]];

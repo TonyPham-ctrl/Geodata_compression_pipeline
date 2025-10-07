@@ -1,7 +1,7 @@
 #pragma once
-#include "compression.h"
-#include "dimensions.hpp"
-#include "output_node.hpp"
+#include "octree_alpha/compression.h"
+#include "octree_alpha/dimensions.hpp"
+#include "octree_alpha/output_node.hpp"
 
 
 class Runlength3D : public Compression

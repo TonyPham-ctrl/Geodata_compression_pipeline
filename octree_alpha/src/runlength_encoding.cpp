@@ -1,5 +1,5 @@
 #include <iostream>
-#include "runlength_encoding.h"
+#include "octree_alpha/runlength_encoding.h"
 
 RunLengthEncoding::RunLengthEncoding(std::vector<std::vector<std::vector<char>>>* Slices,
                                      std::unordered_map<char, std::string>* TagTable,

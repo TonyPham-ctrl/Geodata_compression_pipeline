@@ -1,4 +1,4 @@
-#include "dp_compression.h"
+#include "octree_alpha/dp_compression.h"
 
 template <typename T>
 T min(T a, T b)

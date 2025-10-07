@@ -11,7 +11,7 @@
 #define zyPlane 1
 #define zxPlane 2
 
-#include "Decomp3D.h"
+#include "octree_alpha/Decomp3D.h"
 
 Decomp3D::Decomp3D(std::vector<std::vector<std::vector<char>>> *Slices,
                    std::unordered_map<char, std::string> *TagTable,

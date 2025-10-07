@@ -1,4 +1,4 @@
-#include "LZcompression.h"
+#include "octree_alpha/LZcompression.h"
 #include <iostream>
 
 LzCompression::LzCompression(

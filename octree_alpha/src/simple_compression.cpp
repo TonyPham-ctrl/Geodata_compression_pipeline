@@ -1,5 +1,5 @@
 #include <iostream>
-#include "simple_compression.h"
+#include "octree_alpha/simple_compression.h"
 
 SimpleCompression::SimpleCompression(std::vector<std::vector<std::vector<char>>>* Slices,
                                      std::unordered_map<char, std::string>* TagTable,

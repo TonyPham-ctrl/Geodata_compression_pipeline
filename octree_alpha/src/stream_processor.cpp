@@ -1,6 +1,6 @@
 #include <iostream>
 #include <sstream>
-#include "stream_processor.h"
+#include "octree_alpha/stream_processor.h"
 
 StreamProcessor::StreamProcessor(char alg){
     // Call the Factory Method and create the myCompressor object

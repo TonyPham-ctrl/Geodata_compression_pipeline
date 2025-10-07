@@ -1,4 +1,4 @@
-#include "runlength_encoding_3D.h"
+#include "octree_alpha/runlength_encoding_3D.h"
 #include <algorithm>
 #include <unordered_set>
 #include <iostream>

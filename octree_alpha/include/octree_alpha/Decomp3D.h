@@ -10,10 +10,10 @@ typedef std::unordered_map<int, std::unordered_map<int, std::unordered_map<int, 
 typedef std::unordered_map<int, std::unordered_map<int, std::unordered_map<int, std::unordered_map<int, int>>>> int_4d;
 
 #pragma once
-#include "compression.h"
-#include "DecompHeaders/Separator.h"
-#include "DecompHeaders/CEdge.h"
-#include "DecompHeaders/Block.h"
+#include "octree_alpha/compression.h"
+#include "octree_alpha/decomp/Separator.h"
+#include "octree_alpha/decomp/CEdge.h"
+#include "octree_alpha/decomp/Block.h"
 
 
 /**

@@ -1,4 +1,4 @@
-#include "compression.h"
+#include "octree_alpha/compression.h"
 #include <thread>
 #include <iostream>
 

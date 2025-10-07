@@ -6,8 +6,8 @@
  */
 
 #pragma once
-#include "compression.h"
-#include "octree_node.h"
+#include "octree_alpha/compression.h"
+#include "octree_alpha/octree_node.h"
 
 /**
  * @class OctreeCompression

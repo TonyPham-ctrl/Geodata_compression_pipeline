@@ -12,14 +12,14 @@
 #include <unordered_map>
 #include <string>
 #include <fstream>
-#include "compression.h"
-#include "runlength_encoding.h"
-#include "simple_compression.h"
-#include "octree_compression.h"
-#include "runlength_encoding_3D.h"
-#include "Decomp3D.h"
-#include "dimensions.hpp"
-#include "dp_compression.h"
+#include "octree_alpha/compression.h"
+#include "octree_alpha/runlength_encoding.h"
+#include "octree_alpha/simple_compression.h"
+#include "octree_alpha/octree_compression.h"
+#include "octree_alpha/runlength_encoding_3D.h"
+#include "octree_alpha/Decomp3D.h"
+#include "octree_alpha/dimensions.hpp"
+#include "octree_alpha/dp_compression.h"
 
 /**
  * @class StreamProcessor

@@ -14,7 +14,7 @@
 #include <mutex>
 #include <map>
 #include <thread>
-#include "dimensions.hpp"
+#include "octree_alpha/dimensions.hpp"
 
 /**
  * @class Compression

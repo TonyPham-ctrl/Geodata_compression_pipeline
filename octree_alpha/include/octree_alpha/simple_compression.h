@@ -1,35 +1,33 @@
 /**
- * @file runlength_encoding.h
- * @brief runlength_encoding class to encode input.
+ * @file simple_compression.h
+ * @brief SimpleCompression class to manage basic 3D structure compression.
  *
- * This class provides a implementation of runlength encoding.
- * It handles the encoding of individual blocks in the 3D structure.
+ * This class provides a simple implementation of the Compression class.
+ * It handles the compression of individual blocks in the 3D structure.
  */
 
 #pragma once
-#include "compression.h"
+#include "octree_alpha/compression.h"
 
 /**
- * @class runlength_encoding
+ * @class SimpleCompression
  * @brief Derived class for basic 3D structure compression.
  *
  * This class provides a simple compression algorithm by extending the base Compression class.
  * It is responsible for compressing individual blocks within the 3D structure.
  */
-class RunLengthEncoding : public Compression
+class SimpleCompression : public Compression
 {
-private:
-
 public:
     /**
-     * @brief Constructs a runlength_encoding object.
+     * @brief Constructs a SimpleCompression object.
      * 
      * @param Slices Pointer to the slices data structure.
      * @param TagTable Pointer to the tag table mapping.
      * @param Dimensions Pointer to the dimensions object.
-     * Initializes the runlength_encoding with the provided parameters.
+     * Initializes the SimpleCompression with the provided parameters.
      */
-    RunLengthEncoding(std::vector<std::vector<std::vector<char>>>* Slices,
+    SimpleCompression(std::vector<std::vector<std::vector<char>>>* Slices,
                       std::unordered_map<char, std::string>* TagTable,
                       Dimensions* Dimensions);
 

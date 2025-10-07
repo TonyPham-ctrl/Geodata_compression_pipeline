@@ -6,8 +6,8 @@
  */
 
 #pragma once
-#include "compression.h"
-#include "outputNode.hpp"
+#include "octree_alpha/compression.h"
+#include "octree_alpha/output_node.hpp"
 
 /**
  * @class LZ compression
