@@ -1,1 +1,0 @@
-/opt/homebrew/opt/llvm/bin/clang++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/compressor_chatgpt2.dir/src/original/chatgpt2.cpp.o -o compressor_chatgpt2
