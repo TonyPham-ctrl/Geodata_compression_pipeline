@@ -23,5 +23,3 @@ print("The const char* output = R\"( <entire csv> )\"; includes all lines with t
 print("Compile with: g++ -O3 -std=c++11 -o fast_writer flat_string_array.cpp")
 print("Run with: ./fast_writer > copy.csv 2> timing.log")
 print("This will output the exact CSV with timing on stderr.")
-
-
