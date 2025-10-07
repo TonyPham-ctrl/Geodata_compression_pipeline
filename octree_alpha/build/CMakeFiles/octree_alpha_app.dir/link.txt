@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/octree_alpha_app.dir/app/main.cpp.o -o octree_alpha_app  liboctree_alpha.a

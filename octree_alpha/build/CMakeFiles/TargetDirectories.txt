@@ -1,0 +1,4 @@
+/Users/trihai/Documents/University/SEP/Semicolons/octree_alpha/build/CMakeFiles/octree_alpha.dir
+/Users/trihai/Documents/University/SEP/Semicolons/octree_alpha/build/CMakeFiles/octree_alpha_app.dir
+/Users/trihai/Documents/University/SEP/Semicolons/octree_alpha/build/CMakeFiles/edit_cache.dir
+/Users/trihai/Documents/University/SEP/Semicolons/octree_alpha/build/CMakeFiles/rebuild_cache.dir
