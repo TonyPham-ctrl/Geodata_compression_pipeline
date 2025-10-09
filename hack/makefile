@@ -1,7 +1,13 @@
 crusher:
 	g++ -O3 -DNDEBUG -std=c++17 -march=native -o v4/crusher_general v4/crusher_general.cpp
-	./v4/crusher_general < tests/input3.txt > outputs/crusher_general.csv
-	python3 validate.py --input tests/input3.txt --output outputs/crusher_general.csv
+	./v4/crusher_general < tests/The_Real_One.txt > outputs/crusher_general.csv
+	python3 validate.py --input tests/The_Real_One.txt --output outputs/The_Real_One.csv
+
+para:
+	/opt/homebrew/opt/llvm/bin/clang++ -O3 -std=gnu++17 -march=native -fopenmp -L/opt/homebrew/opt/libomp/lib -I/opt/homebrew/opt/libomp/include -o v4/compressor v4/crusher_para.cpp
+	./v4/compressor < tests/The_Real_One.txt > outputs/The_Real_One.csv
+	python3 validate.py --input tests/The_Real_One.txt --output outputs/The_Real_One.csv
+
 
 profiler:
 	g++ -O3 -std=c++17 v5/profiler.cpp -o v5/profiler
@@ -16,7 +22,8 @@ compress:
 	g++ -O3 -std=gnu++17 -march=native -o v5/compressor v5/compressor.cpp
 	./v5/compressor --model tests/input2.txt --policies v5/data/policies.csv > compressed.txt
 
-
+eval:
+	python3 validate.py --input tests/The_Real_One.txt --output outputs/best.csv
 
 
 infer:
