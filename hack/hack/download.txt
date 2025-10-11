@@ -1,0 +1,16 @@
+-----BEGIN FILE-----
+Name: Out.L60000-70000.csv
+Encoding: base64
+Gzip: yes
+Bytes-Selected: 95337
+Bytes-Gzip: 287
+Base64-Length: 384
+Lines: 60000-70000
+-----DATA-----
+H4sIAAAAAAACCu3SMQ0AAAzDsL9ky/8bjk42hCgtbIoEmBfMC+bFvGBeMC+YF/OCecG8mBfMC+YF
+82JeMC+YF/OCecG8YF7MC+YF82JeMC+YF8yLecG8YF7MC+YF84J5MS+YF8yLecG8YF4wL+YF84J5
+MS+YF8wL5sW8YF4wL5gX84J5wbyYF8wL5gXzYl4wL5gX84J5wbxgXswL5gXzYl4wL5gXzIt5wbxg
+XswL5gXzgnkxL5gXzIt5wbxgXjAv5gXzgnkxL5gXzAvmxbxgXjAv5gXzgnnBvJgXzAvmBfNiXjAv
+mBfzgnnBvGBezAvmBfNiXjAvmBfMi3nBvGBezAvmBfOCeTEvmBfMi3nBvGBeMC/P5s0Bqc389Wl0
+AQA=
+-----END FILE-----
