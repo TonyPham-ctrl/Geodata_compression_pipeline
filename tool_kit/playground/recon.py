@@ -25,7 +25,7 @@ CONFIG = {
     "SHOW_TREE": True,          # set False to hide the tree
 
     # Code preview (MODE="code")
-    "HEAD": 40,                 # first N lines to show
+    "HEAD": 10,                 # first N lines to show
     "LINES": None,              # a range "START:END" (1-based, inclusive) or None
 
     # Safety cap (for reading files)
