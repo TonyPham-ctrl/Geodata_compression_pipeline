@@ -768,8 +768,7 @@ if __name__ == "__main__":
                                    end_block=end_block, 
                                    output_file=output_file)
         trainer = Trainer(input_file)
-        trainer.helper.read_input()
-
+        trainer.train()
 
 
         if compress_bool == 'true':
