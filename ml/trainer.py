@@ -1,5 +1,5 @@
 from ml.helper import Helper
-from ml.forest_classifier import RandomForestClassifier
+from ml.forest_classifier import RandomForestWrapper
 
 class Trainer:
     def __init__(self, input_file):
@@ -11,7 +11,7 @@ class Trainer:
          self.parent_x, self.parent_y, self.parent_z,
          self.block, self.tag_map) = self.helper.read_input(self.input_file)
         self.parent_block_voxel = self.parent_x * self.parent_y * self.parent_z
-        self.forest = RandomForestClassifier()
+        self.forest = RandomForestWrapper()
 
     def partition_parent_block(self):
         for z0 in range(0, self.z_count, self.parent_z):
@@ -25,10 +25,17 @@ class Trainer:
     def train(self):
         print("Training the model...")
         #partitioning and processing by parent block
+        features = []
+        labels = []
         for (z0, y0, x0), parent_block in self.partition_parent_block():
-            print(f"Processing parent block at ({x0}, {y0}, {z0})")
-            local_entropy = self.helper.calculate_entropy(parent_block)
-            print(f"Local entropy: {local_entropy}")
-            
+            print(f"Training on parent block at (z={z0}, y={y0}, x={x0})")
+            feats = self.helper.extract_features(parent_block)
+            label = self.helper.assign_label(feats)  # classify based on thresholds
+            features.append(feats)
+            labels.append(label)
+
+        # Train Random Forest
+        self.forest.train(features, labels)
 
 
+        print("Training completed stop doomscrolling.")
