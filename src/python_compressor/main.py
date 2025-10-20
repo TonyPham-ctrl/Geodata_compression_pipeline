@@ -704,7 +704,9 @@ class BlockCompressor:
                 parent_slice.append(parent_row)
             parent_data.append(parent_slice)
         
+
         return parent_data, base_x, base_y, base_z
+        
     def compress(self):
         """Main compression routine"""
         self.read_header()
@@ -728,7 +730,17 @@ class BlockCompressor:
             
             # Extract parent block data
             parent_data, base_x, base_y, base_z = self.extract_parent_block_data(px_idx, py_idx, pz_idx)
-            
+
+            try:
+
+                # Predict the class of this parent block
+                predicted_label, feats = trainer.predict_block(parent_data, pz_idx, py_idx, px_idx)
+                print(f"Predicted label for block ({px_idx},{py_idx},{pz_idx}): {predicted_label}")
+
+            except Exception as e:
+                print(f"Prediction failed for block {block_idx}: {e}", file=sys.stderr)
+                predicted_label = "chaotic"  # fallback
+
             # Compress this parent block
             try:
                 blocks = self.process_parent_block(parent_data, block_idx)
@@ -768,8 +780,7 @@ if __name__ == "__main__":
                                    end_block=end_block, 
                                    output_file=output_file)
         trainer = Trainer(input_file)
-        trainer.train()
-
+        predicted_dict = trainer.train()
 
         if compress_bool == 'true':
             compressor.compress()
