@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Block Model Visualizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        #container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        #sidebar {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        
+        #canvas-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+        
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(72, 187, 120, 0.3);
+        }
+        
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+        
+        #stats {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        
+        #stats div {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        #stats strong {
+            color: #667eea;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        #info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            max-width: 250px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .color-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="sidebar">
+            <h1>🧊 Block Model Visualizer</h1>
+            
+            <div class="section">
+                <h2>Model Dimensions</h2>
+                <label>X Count (Width):</label>
+                <input type="number" id="xCount" value="8" min="1" max="64">
+                
+                <label>Y Count (Height):</label>
+                <input type="number" id="yCount" value="8" min="1" max="64">
+                
+                <label>Z Count (Depth):</label>
+                <input type="number" id="zCount" value="4" min="1" max="64">
+            </div>
+            
+            <div class="section">
+                <h2>Parent Block Size</h2>
+                <label>Parent X:</label>
+                <input type="number" id="parentX" value="4" min="1" max="16">
+                
+                <label>Parent Y:</label>
+                <input type="number" id="parentY" value="4" min="1" max="16">
+                
+                <label>Parent Z:</label>
+                <input type="number" id="parentZ" value="2" min="1" max="16">
+            </div>
+            
+            <div class="section">
+                <h2>Actions</h2>
+                <button class="btn-primary" onclick="generateRandomModel()">Generate Random Model</button>
+                <button class="btn-secondary" onclick="compressModel()">Compress Model</button>
+                <button class="btn-danger" onclick="resetView()">Reset View</button>
+                
+                <div class="controls">
+                    <button onclick="toggleView('uncompressed')">Show Original</button>
+                    <button onclick="toggleView('compressed')">Show Compressed</button>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="showGrid" checked onchange="toggleGrid()">
+                    <label for="showGrid" style="margin: 0;">Show Parent Grid</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="showWireframe" onchange="toggleWireframe()">
+                    <label for="showWireframe" style="margin: 0;">Wireframe Mode</label>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Statistics</h2>
+                <div id="stats">
+                    <div><strong>Total Blocks:</strong> <span id="totalBlocks">0</span></div>
+                    <div><strong>Compressed Blocks:</strong> <span id="compressedBlocks">0</span></div>
+                    <div><strong>Compression Ratio:</strong> <span id="compressionRatio">0%</span></div>
+                    <div><strong>Space Saved:</strong> <span id="spaceSaved">0%</span></div>
+                    <div><strong>Unique Colors:</strong> <span id="uniqueColors">0</span></div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Load Custom Data</h2>
+                <textarea id="customData" placeholder="Paste model data here (e.g., AAAABBBB for 2x4 model)"></textarea>
+                <button class="btn-primary" onclick="loadCustomData()">Load Data</button>
+            </div>
+        </div>
+        
+        <div id="canvas-container"></div>
+        
+        <div id="info">
+            <strong>🎮 Controls:</strong><br>
+            • Left Click + Drag: Rotate<br>
+            • Right Click + Drag: Pan<br>
+            • Scroll: Zoom<br>
+            • Click Block: Info<br><br>
+            <strong>📊 Current View:</strong><br>
+            <span id="currentView">Uncompressed</span>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Global variables
+        let scene, camera, renderer, controls;
+        let uncompressedGroup, compressedGroup, gridGroup;
+        let currentModel = [];
+        let compressedModel = [];
+        let currentView = 'uncompressed';
+        
+        // Color palette for different block types
+        const colorPalette = [
+            0xff6b6b, 0x4ecdc4, 0x45b7d1, 0xf9ca24, 
+            0x6c5ce7, 0xfd79a8, 0xa29bfe, 0x00b894,
+            0xfdcb6e, 0xe17055, 0x74b9ff, 0x55efc4
+        ];
+        
+        // Initialize Three.js scene
+        function init() {
+            const container = document.getElementById('canvas-container');
+            
+            // Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x1a1a2e);
+            
+            // Camera
+            camera = new THREE.PerspectiveCamera(
+                75,
+                container.clientWidth / container.clientHeight,
+                0.1,
+                1000
+            );
+            camera.position.set(15, 15, 15);
+            camera.lookAt(0, 0, 0);
+            
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.shadowMap.enabled = true;
+            container.appendChild(renderer.domElement);
+            
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(10, 20, 10);
+            directionalLight.castShadow = true;
+            scene.add(directionalLight);
+            
+            // Groups for different views
+            uncompressedGroup = new THREE.Group();
+            compressedGroup = new THREE.Group();
+            gridGroup = new THREE.Group();
+            
+            scene.add(uncompressedGroup);
+            scene.add(compressedGroup);
+            scene.add(gridGroup);
+            
+            compressedGroup.visible = false;
+            
+            // Simple orbit controls
+            setupControls();
+            
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize);
+            
+            // Animation loop
+            animate();
+            
+            // Generate initial model
+            generateRandomModel();
+        }
+        
+        function setupControls() {
+            let isDragging = false;
+            let previousMousePosition = { x: 0, y: 0 };
+            let isRightDrag = false;
+            
+            renderer.domElement.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                isRightDrag = e.button === 2;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+            
+            renderer.domElement.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const deltaX = e.clientX - previousMousePosition.x;
+                const deltaY = e.clientY - previousMousePosition.y;
+                
+                if (isRightDrag) {
+                    // Pan
+                    camera.position.x -= deltaX * 0.05;
+                    camera.position.y += deltaY * 0.05;
+                } else {
+                    // Rotate
+                    const activeGroup = currentView === 'uncompressed' ? uncompressedGroup : compressedGroup;
+                    activeGroup.rotation.y += deltaX * 0.01;
+                    activeGroup.rotation.x += deltaY * 0.01;
+                }
+                
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+            
+            renderer.domElement.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+            
+            renderer.domElement.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const zoomSpeed = 0.1;
+                camera.position.multiplyScalar(1 + (e.deltaY > 0 ? zoomSpeed : -zoomSpeed));
+            });
+            
+            renderer.domElement.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+            });
+        }
+        
+        function onWindowResize() {
+            const container = document.getElementById('canvas-container');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            renderer.render(scene, camera);
+        }
+        
+        function generateRandomModel() {
+            const xCount = parseInt(document.getElementById('xCount').value);
+            const yCount = parseInt(document.getElementById('yCount').value);
+            const zCount = parseInt(document.getElementById('zCount').value);
+            
+            currentModel = [];
+            const numColors = Math.min(5, Math.max(2, Math.floor(Math.random() * 4) + 2));
+            
+            // Generate random blocks with some clustering for better compression
+            for (let z = 0; z < zCount; z++) {
+                for (let y = 0; y < yCount; y++) {
+                    for (let x = 0; x < xCount; x++) {
+                        // Create clusters of same color
+                        const clusterSize = 3;
+                        const baseColor = Math.floor(x / clusterSize) + Math.floor(y / clusterSize) * 3 + Math.floor(z / clusterSize) * 9;
+                        const colorIndex = baseColor % numColors;
+                        
+                        currentModel.push({
+                            x, y, z,
+                            sizeX: 1, sizeY: 1, sizeZ: 1,
+                            color: colorIndex
+                        });
+                    }
+                }
+            }
+            
+            visualizeModel(currentModel, uncompressedGroup);
+            updateParentGrid();
+            updateStats();
+        }
+        
+        function visualizeModel(model, group) {
+            // Clear existing blocks
+            while (group.children.length > 0) {
+                group.remove(group.children[0]);
+            }
+            
+            const xCount = parseInt(document.getElementById('xCount').value);
+            const yCount = parseInt(document.getElementById('yCount').value);
+            const zCount = parseInt(document.getElementById('zCount').value);
+            
+            // Center the model
+            const offsetX = -xCount / 2;
+            const offsetY = -yCount / 2;
+            const offsetZ = -zCount / 2;
+            
+            model.forEach(block => {
+                const geometry = new THREE.BoxGeometry(block.sizeX, block.sizeY, block.sizeZ);
+                const material = new THREE.MeshPhongMaterial({
+                    color: colorPalette[block.color % colorPalette.length],
+                    transparent: false,
+                    opacity: 0.9
+                });
+                
+                const cube = new THREE.Mesh(geometry, material);
+                cube.position.set(
+                    block.x + block.sizeX / 2 + offsetX,
+                    block.y + block.sizeY / 2 + offsetY,
+                    block.z + block.sizeZ / 2 + offsetZ
+                );
+                
+                // Add edges
+                const edges = new THREE.EdgesGeometry(geometry);
+                const line = new THREE.LineSegments(
+                    edges,
+                    new THREE.LineBasicMaterial({ color: 0x000000, linewidth: 1 })
+                );
+                cube.add(line);
+                
+                group.add(cube);
+            });
+        }
+        
+        function updateParentGrid() {
+            // Clear existing grid
+            while (gridGroup.children.length > 0) {
+                gridGroup.remove(gridGroup.children[0]);
+            }
+            
+            const xCount = parseInt(document.getElementById('xCount').value);
+            const yCount = parseInt(document.getElementById('yCount').value);
+            const zCount = parseInt(document.getElementById('zCount').value);
+            const parentX = parseInt(document.getElementById('parentX').value);
+            const parentY = parseInt(document.getElementById('parentY').value);
+            const parentZ = parseInt(document.getElementById('parentZ').value);
+            
+            const offsetX = -xCount / 2;
+            const offsetY = -yCount / 2;
+            const offsetZ = -zCount / 2;
+            
+            const material = new THREE.LineBasicMaterial({ 
+                color: 0xffff00, 
+                linewidth: 2,
+                transparent: true,
+                opacity: 0.6
+            });
+            
+            // Draw parent block boundaries
+            for (let z = 0; z <= zCount; z += parentZ) {
+                for (let y = 0; y <= yCount; y += parentY) {
+                    for (let x = 0; x <= xCount; x += parentX) {
+                        if (x < xCount && y < yCount && z < zCount) {
+                            const geometry = new THREE.BoxGeometry(parentX, parentY, parentZ);
+                            const edges = new THREE.EdgesGeometry(geometry);
+                            const wireframe = new THREE.LineSegments(edges, material);
+                            wireframe.position.set(
+                                x + parentX / 2 + offsetX,
+                                y + parentY / 2 + offsetY,
+                                z + parentZ / 2 + offsetZ
+                            );
+                            gridGroup.add(wireframe);
+                        }
+                    }
+                }
+            }
+        }
+        
+        function compressModel() {
+            const xCount = parseInt(document.getElementById('xCount').value);
+            const yCount = parseInt(document.getElementById('yCount').value);
+            const zCount = parseInt(document.getElementById('zCount').value);
+            const parentX = parseInt(document.getElementById('parentX').value);
+            const parentY = parseInt(document.getElementById('parentY').value);
+            const parentZ = parseInt(document.getElementById('parentZ').value);
+            
+            compressedModel = [];
+            
+            // Process each parent block
+            for (let pz = 0; pz < zCount; pz += parentZ) {
+                for (let py = 0; py < yCount; py += parentY) {
+                    for (let px = 0; px < xCount; px += parentX) {
+                        const actualParentX = Math.min(parentX, xCount - px);
+                        const actualParentY = Math.min(parentY, yCount - py);
+                        const actualParentZ = Math.min(parentZ, zCount - pz);
+                        
+                        compressParentBlock(px, py, pz, actualParentX, actualParentY, actualParentZ);
+                    }
+                }
+            }
+            
+            visualizeModel(compressedModel, compressedGroup);
+            updateStats();
+        }
+        
+        function compressParentBlock(startX, startY, startZ, sizeX, sizeY, sizeZ) {
+            // Check if entire parent block is uniform
+            const firstBlock = getBlockAt(startX, startY, startZ);
+            if (!firstBlock) return;
+            
+            let isUniform = true;
+            for (let z = startZ; z < startZ + sizeZ && isUniform; z++) {
+                for (let y = startY; y < startY + sizeY && isUniform; y++) {
+                    for (let x = startX; x < startX + sizeX && isUniform; x++) {
+                        const block = getBlockAt(x, y, z);
+                        if (!block || block.color !== firstBlock.color) {
+                            isUniform = false;
+                        }
+                    }
+                }
+            }
+            
+            if (isUniform) {
+                // Entire parent block is uniform - output as one block
+                compressedModel.push({
+                    x: startX, y: startY, z: startZ,
+                    sizeX, sizeY, sizeZ,
+                    color: firstBlock.color
+                });
+            } else {
+                // Use greedy algorithm to compress
+                const used = new Set();
+                
+                for (let z = startZ; z < startZ + sizeZ; z++) {
+                    for (let y = startY; y < startY + sizeY; y++) {
+                        for (let x = startX; x < startX + sizeX; x++) {
+                            const key = `${x},${y},${z}`;
+                            if (used.has(key)) continue;
+                            
+                            const block = getBlockAt(x, y, z);
+                            if (!block) continue;
+                            
+                            // Try to extend in X direction
+                            let extendX = 1;
+                            while (x + extendX < startX + sizeX) {
+                                const nextBlock = getBlockAt(x + extendX, y, z);
+                                if (!nextBlock || nextBlock.color !== block.color) break;
+                                const nextKey = `${x + extendX},${y},${z}`;
+                                if (used.has(nextKey)) break;
+                                extendX++;
+                            }
+                            
+                            // Try to extend in Y direction
+                            let extendY = 1;
+                            let canExtendY = true;
+                            while (y + extendY < startY + sizeY && canExtendY) {
+                                for (let dx = 0; dx < extendX; dx++) {
+                                    const nextBlock = getBlockAt(x + dx, y + extendY, z);
+                                    if (!nextBlock || nextBlock.color !== block.color) {
+                                        canExtendY = false;
+                                        break;
+                                    }
+                                    const nextKey = `${x + dx},${y + extendY},${z}`;
+                                    if (used.has(nextKey)) {
+                                        canExtendY = false;
+                                        break;
+                                    }
+                                }
+                                if (canExtendY) extendY++;
+                            }
+                            
+                            // Try to extend in Z direction
+                            let extendZ = 1;
+                            let canExtendZ = true;
+                            while (z + extendZ < startZ + sizeZ && canExtendZ) {
+                                for (let dy = 0; dy < extendY; dy++) {
+                                    for (let dx = 0; dx < extendX; dx++) {
+                                        const nextBlock = getBlockAt(x + dx, y + dy, z + extendZ);
+                                        if (!nextBlock || nextBlock.color !== block.color) {
+                                            canExtendZ = false;
+                                            break;
+                                        }
+                                        const nextKey = `${x + dx},${y + dy},${z + extendZ}`;
+                                        if (used.has(nextKey)) {
+                                            canExtendZ = false;
+                                            break;
+                                        }
+                                    }
+                                    if (!canExtendZ) break;
+                                }
+                                if (canExtendZ) extendZ++;
+                            }
+                            
+                            // Mark blocks as used
+                            for (let dz = 0; dz < extendZ; dz++) {
+                                for (let dy = 0; dy < extendY; dy++) {
+                                    for (let dx = 0; dx < extendX; dx++) {
+                                        used.add(`${x + dx},${y + dy},${z + dz}`);
+                                    }
+                                }
+                            }
+                            
+                            // Add compressed block
+                            compressedModel.push({
+                                x, y, z,
+                                sizeX: extendX,
+                                sizeY: extendY,
+                                sizeZ: extendZ,
+                                color: block.color
+                            });
+                        }
+                    }
+                }
+            }
+        }
+        
+        function getBlockAt(x, y, z) {
+            return currentModel.find(b => 
+                b.x === x && b.y === y && b.z === z
+            );
+        }
+        
+        function updateStats() {
+            const totalBlocks = currentModel.length;
+            const compressedBlocks = compressedModel.length;
+            const ratio = compressedBlocks > 0 ? (compressedBlocks / totalBlocks * 100).toFixed(1) : 0;
+            const saved = compressedBlocks > 0 ? (100 - ratio).toFixed(1) : 0;
+            
+            const uniqueColors = new Set(currentModel.map(b => b.color)).size;
+            
+            document.getElementById('totalBlocks').textContent = totalBlocks;
+            document.getElementById('compressedBlocks').textContent = compressedBlocks || 'Not compressed yet';
+            document.getElementById('compressionRatio').textContent = ratio + '%';
+            document.getElementById('spaceSaved').textContent = saved + '%';
+            document.getElementById('uniqueColors').textContent = uniqueColors;
+        }
+        
+        function toggleView(view) {
+            currentView = view;
+            uncompressedGroup.visible = view === 'uncompressed';
+            compressedGroup.visible = view === 'compressed';
+            document.getElementById('currentView').textContent = 
+                view === 'uncompressed' ? 'Uncompressed (Original)' : 'Compressed';
+        }
+        
+        function toggleGrid() {
+            gridGroup.visible = document.getElementById('showGrid').checked;
+        }
+        
+        function toggleWireframe() {
+            const wireframe = document.getElementById('showWireframe').checked;
+            const activeGroup = currentView === 'uncompressed' ? uncompressedGroup : compressedGroup;
+            
+            activeGroup.children.forEach(child => {
+                if (child.material) {
+                    child.material.wireframe = wireframe;
+                }
+            });
+        }
+        
+        function resetView() {
+            camera.position.set(15, 15, 15);
+            camera.lookAt(0, 0, 0);
+            uncompressedGroup.rotation.set(0, 0, 0);
+            compressedGroup.rotation.set(0, 0, 0);
+        }
+        
+        function loadCustomData() {
+            const data = document.getElementById('customData').value.trim();
+            if (!data) {
+                alert('Please enter some data');
+                return;
+            }
+            
+            const xCount = parseInt(document.getElementById('xCount').value);
+            const yCount = parseInt(document.getElementById('yCount').value);
+            const zCount = parseInt(document.getElementById('zCount').value);
+            
+            if (data.length !== xCount * yCount * zCount) {
+                alert(`Data length (${data.length}) doesn't match dimensions (${xCount * yCount * zCount})`);
+                return;
+            }
+            
+            currentModel = [];
+            let index = 0;
+            
+            for (let z = 0; z < zCount; z++) {
+                for (let y = 0; y < yCount; y++) {
+                    for (let x = 0; x < xCount; x++) {
+                        const char = data[index++];
+                        const colorIndex = char.charCodeAt(0) % colorPalette.length;
+                        
+                        currentModel.push({
+                            x, y, z,
+                            sizeX: 1, sizeY: 1, sizeZ: 1,
+                            color: colorIndex
+                        });
+                    }
+                }
+            }
+            
+            visualizeModel(currentModel, uncompressedGroup);
+            updateParentGrid();
+            updateStats();
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
